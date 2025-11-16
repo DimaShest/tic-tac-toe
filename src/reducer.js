@@ -6,8 +6,6 @@ export const initialState = {
 };
 
 export const reducer = (state = initialState, { type, payload }) => {
-	// console.log(`state: ${state} \n type: ${type} \n payload: ${payload}`);
-	// console.log(state);
 	switch (type) {
 		case 'SET_FIELD':
 			return {
@@ -30,7 +28,6 @@ export const reducer = (state = initialState, { type, payload }) => {
 				isDraw: payload,
 			};
 		case 'RESTART_GAME': {
-			console.log(state);
 			return initialState;
 		}
 
