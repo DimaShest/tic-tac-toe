@@ -1,0 +1,3 @@
+export const CHANGE_CURRENT_PLAYER = {
+	type: 'CHANGE_CURRENT_PLAYER',
+};

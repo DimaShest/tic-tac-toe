@@ -1,9 +1,10 @@
 import { InformationLayout } from './InformationLayout';
-import { useStateGame } from '../../../useStateGame';
+import { useSelector } from 'react-redux';
 
 export const Information = () => {
-	const { getState } = useStateGame();
-	const { isDraw, isGameEnded, currentPlayer } = getState();
+	const isDraw = useSelector((state) => state.isDraw);
+	const isGameEnded = useSelector((state) => state.isGameEnded);
+	const currentPlayer = useSelector((state) => state.currentPlayer);
 
 	return <InformationLayout
 				isDraw={isDraw} isGameEnded={isGameEnded} currentPlayer={currentPlayer}

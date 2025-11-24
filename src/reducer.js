@@ -12,20 +12,20 @@ export const reducer = (state = initialState, { type, payload }) => {
 				...state,
 				field: payload,
 			};
-		case 'SET_CURRENT_PLAYER':
+		case 'CHANGE_CURRENT_PLAYER':
 			return {
 				...state,
-				currentPlayer: payload,
+				currentPlayer: state.currentPlayer === 'X' ? '0' : 'X',
 			};
-		case 'SET_IS_GAME_ENDED':
+		case 'SET_GAME_ENDED':
 			return {
 				...state,
-				isGameEnded: payload,
+				isGameEnded: true,
 			};
-		case 'SET_IS_DRAW':
+		case 'SET_DRAW':
 			return {
 				...state,
-				isDraw: payload,
+				isDraw: true,
 			};
 		case 'RESTART_GAME': {
 			return initialState;

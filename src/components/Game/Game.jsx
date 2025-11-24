@@ -1,10 +1,11 @@
 import { GameLayout } from "./GameLayout";
-import { store } from "../../store";
+import { useDispatch } from "react-redux";
 
 export const Game = () => {
+	const dispatch = useDispatch();
 
 	const handleRestart = () => {
-		store.dispatch({ type: 'RESTART_GAME' });
+		dispatch({ type: 'RESTART_GAME' });
 	}
 
 	return <GameLayout handleRestart={handleRestart}/>
