@@ -1,6 +1,6 @@
 export const initialState = {
 	field: new Array(9).fill(''),
-	currentPlayer: 'X',
+	currentPlayer: '🞪',
 	isGameEnded: false,
 	isDraw: false,
 };
@@ -15,7 +15,7 @@ export const reducer = (state = initialState, { type, payload }) => {
 		case 'CHANGE_CURRENT_PLAYER':
 			return {
 				...state,
-				currentPlayer: state.currentPlayer === 'X' ? '0' : 'X',
+				currentPlayer: state.currentPlayer === '🞪' ? '🞅' : '🞪',
 			};
 		case 'SET_GAME_ENDED':
 			return {

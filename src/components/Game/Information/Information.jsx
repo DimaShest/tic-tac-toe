@@ -1,13 +1,29 @@
+import { Component } from 'react';
+import { connect } from 'react-redux';
 import { InformationLayout } from './InformationLayout';
-import { useSelector } from 'react-redux';
 
-export const Information = () => {
-	const isDraw = useSelector((state) => state.isDraw);
-	const isGameEnded = useSelector((state) => state.isGameEnded);
-	const currentPlayer = useSelector((state) => state.currentPlayer);
+class InformationContainer extends Component {
+	constructor(props) {
+		super(props);
+	}
 
-	return <InformationLayout
-				isDraw={isDraw} isGameEnded={isGameEnded} currentPlayer={currentPlayer}
+	render() {
+		const { isDraw, isGameEnded, currentPlayer } = this.props;
+
+		return (
+			<InformationLayout
+				isDraw={isDraw}
+				isGameEnded={isGameEnded}
+				currentPlayer={currentPlayer}
 			/>
-};
+		);
+	}
+}
 
+const mapStateToProps = (state) => ({
+	isDraw: state.isDraw,
+	isGameEnded: state.isGameEnded,
+	currentPlayer: state.currentPlayer,
+});
+
+export const Information = connect(mapStateToProps)(InformationContainer);

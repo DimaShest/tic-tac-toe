@@ -11,5 +11,5 @@ root.render(
 		<Provider store={store}>
 			<Game />
 		</Provider>
-	</React.StrictMode>
+	</React.StrictMode>,
 );
